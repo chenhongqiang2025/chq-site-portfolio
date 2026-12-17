@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHQ 公开站点作品集</title>
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#11151f; --card:#171c28; --card2:#1e2432;
+    --line:#262e3d; --txt:#e8ecf3; --sub:#9aa6b8; --dim:#6b7689;
+    --gold:#e8b95c; --teal:#3fd0c6; --blue:#5b8def; --gray:#8a93a5;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:30;background:rgba(11,14,20,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:16px;height:60px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+
+  header{padding:56px 0 32px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+  h1{font-size:40px;font-weight:800;line-height:1.2;letter-spacing:-.5px}
+  h1 .g{color:var(--gold)}
+  .lead{margin-top:14px;color:var(--sub);max-width:720px;font-size:16px}
+  .stats{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 24px;min-width:150px}
+  .stat .n{font-size:30px;font-weight:800;color:var(--txt)}
+  .stat .l{color:var(--dim);font-size:13px;margin-top:2px}
+
+  section{padding:28px 0}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .sec-h h2{font-size:22px;font-weight:700}
+  .sec-h .hint{color:var(--dim);font-size:13px}
+
+  .rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+  .rec:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .rec .thumb{height:180px;overflow:hidden;background:#0d1119}
+  .rec .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .rec .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .rec .tags{display:flex;gap:8px;align-items:center}
+  .rec h3{font-size:17px;font-weight:700}
+  .rec p{color:var(--sub);font-size:13.5px}
+  .rec .cta{margin-top:auto;color:var(--gold);font-size:13px;font-weight:600}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--sub);font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+  .chip.active{background:var(--gold);color:#14100a;border-color:var(--gold);font-weight:600}
+  .chip:hover{color:var(--txt)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.22s}
+  .card:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .card .thumb{height:130px;overflow:hidden;background:linear-gradient(135deg,#141a26,#0e131c)}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .card .thumb .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px;letter-spacing:1px}
+  .card .body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;letter-spacing:.5px}
+  .b-S{background:rgba(232,185,92,.16);color:var(--gold);border:1px solid rgba(232,185,92,.35)}
+  .b-A{background:rgba(63,208,198,.14);color:var(--teal);border:1px solid rgba(63,208,198,.3)}
+  .b-B{background:rgba(91,141,239,.14);color:var(--blue);border:1px solid rgba(91,141,239,.3)}
+  .b-C{background:rgba(138,147,165,.16);color:var(--gray);border:1px solid rgba(138,147,165,.3)}
+  .b-E{background:rgba(154,166,184,.12);color:var(--sub);border:1px solid var(--line)}
+  .owner{font-size:11.5px;color:var(--dim)}
+  .size{font-size:11.5px;color:var(--dim);margin-left:auto}
+  .card h3{font-size:15px;font-weight:700;line-height:1.35}
+  .card p{color:var(--sub);font-size:13px;flex:1}
+  .open{font-size:13px;color:var(--blue);font-weight:600}
+  .open:hover{color:var(--teal)}
+
+  footer{padding:32px 0 48px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);margin-top:24px}
+
+  @media(max-width:1024px){.rec-grid,.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.rec-grid,.grid{grid-template-columns:1fr}h1{font-size:28px}.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo"><span class="dot"></span>CHQ 公开站点作品集</div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">CHQ Public Site Portfolio</div>
+    <h1>方案 · 平台 · 教学 · 品牌<br><span class="g">公开站点作品集</span></h1>
+    <p class="lead">汇聚 AI 解决方案架构、行业 PoC、智能体工具、知识图谱教学与品牌内容等公开站点。评级为首屏观感与交付完整度的主观建议，分 S（首推）/ A（优秀）/ B（专项可用）/ C（概念·个人）/ E（入口）。</p>
+    <div class="stats">
+      <div class="stat"><div class="n">24</div><div class="l">公开展示站点</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">账号身份</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">内容分组</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">首屏配图</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><h2>⭐ 首推</h2><span class="hint">按对外门面 / 产品展示 / 品牌调性分组</span></div>
+    <div class="rec-grid" id="recGrid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><h2>全部站点</h2><span class="hint">点击卡片访问线上站</span></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 CHQ Company · 本页为公开站点作品导航，所列站点均为公开 GitHub Pages 静态站；截图为首屏预览，以线上实际页面为准。
+  </div>
+</footer>
+
+<script>
+const SITES = [
+  {id:"fdu", owner:"个人号", group:"A", grade:"S", size:"166 KB",
+   title:"企业 AI 价值审计与治理档案站", img:"assets/shots/fdu-pod.png",
+   url:"https://chenhongqiang2025.github.io/chq-fdu-pod/",
+   desc:"深色高级感档案站，超大标题 + KPI 数字带，从治理与价值审计视角呈现 AI 落地边界。", rec:1},
+  {id:"chqai", owner:"个人号", group:"B", grade:"S", size:"796 KB",
+   title:"CHQ AI 大模型聚合平台", img:"assets/shots/chqai.png",
+   url:"https://chenhongqiang2025.github.io/chqai/",
+   desc:"深色星云 + 漂浮模型图标 + 大标题 + 双 CTA + 数据指标，营销落地页视觉冲击突出。", rec:2},
+  {id:"kuakua", owner:"个人号", group:"D", grade:"A", size:"202 KB",
+   title:"KUAKUA 夸夸生活方式品牌", img:"assets/shots/kuakua.png",
+   url:"https://chenhongqiang2025.github.io/kuakua/",
+   desc:"米色暖调杂志风大字排版，调性干净，自我欣赏生活方式品牌。", rec:3},
+
+  {id:"playbook", owner:"个人号", group:"A", grade:"A", size:"11.7 MB",
+   title:"采购域 AI 原生作战全书", img:"assets/shots/proc-playbook.png",
+   url:"https://chenhongqiang2025.github.io/chq-procurement-playbook/",
+   desc:"46 页正文 + 19 页附页，证据仓库厚度足；门后内页为主体。"},
+  {id:"ontology", owner:"个人号", group:"A", grade:"B", size:"335 KB",
+   title:"CHQ Ontology POC Platform", img:"assets/shots/ontology-poc.png",
+   url:"https://chenhongqiang2025.github.io/chq-ontology-poc-platform/",
+   desc:"本体 POC 演示集，覆盖 3D 模型、供应链决策、知识图谱、推理引擎等多个 demo 页。"},
+  {id:"pocguide", owner:"个人号", group:"A", grade:"B", size:"19 KB",
+   title:"采购协同智能体 POC 工程导览", img:null,
+   url:"https://chenhongqiang2025.github.io/chq-procurement-poc-guide/",
+   desc:"静态工程讲解与演示导览。"},
+  {id:"opsarch", owner:"个人号", group:"A", grade:"B", size:"39 KB",
+   title:"AI-native 运营层参考架构", img:null,
+   url:"https://chenhongqiang2025.github.io/chq-ai-native-ops-arch/",
+   desc:"通用 SaaS 示例的 AI-native 运营层架构参考。"},
+  {id:"jengine", owner:"个人号", group:"A", grade:"B", size:"247 KB",
+   title:"公司官网（JCAI）", img:null,
+   url:"https://chenhongqiang2025.github.io/jengine-site/",
+   desc:"企业官网展示站。"},
+
+  {id:"agnes", owner:"Hub", group:"B", grade:"A", size:"97 KB",
+   title:"Agnes Studio Web 创意工作室", img:null,
+   url:"https://chq-ai-hub.github.io/chq-agnes-studio-web/",
+   desc:"AI 创作工具控制台：文生图 / 图生图 / 文生视频 / 图生视频 / 关键帧动画。"},
+  {id:"workbench", owner:"个人号", group:"B", grade:"B", size:"80 KB",
+   title:"Agnes AI Workbench", img:null,
+   url:"https://chenhongqiang2025.github.io/agnes-ai-workbench/",
+   desc:"Agnes AI 工作台。"},
+  {id:"video", owner:"Hub", group:"B", grade:"B", size:"94 KB",
+   title:"Agnes Creative Studio 全模态", img:null,
+   url:"https://chq-ai-hub.github.io/chq-video-20260802/",
+   desc:"全模态创意工作室站点。"},
+  {id:"brand", owner:"个人号", group:"B", grade:"B", size:"34 KB",
+   title:"CHQ 品牌设计系统参考站", img:null,
+   url:"https://chenhongqiang2025.github.io/chq-brand-system/",
+   desc:"色彩 / 字体 / 组件 / 双场景 / 流体演示 / 分层指标 / 动效参考。"},
+
+  {id:"playzh", owner:"个人号", group:"C", grade:"A", size:"1.16 MB",
+   title:"智能体实战手册（中文）", img:null,
+   url:"https://chenhongqiang2025.github.io/chq-agent-playbook-zh/",
+   desc:"从构想到投产，结构化编译的实战手册。"},
+  {id:"playen", owner:"个人号", group:"C", grade:"A", size:"1.16 MB",
+   title:"Agent Playbook（英文）", img:null,
+   url:"https://chenhongqiang2025.github.io/chq-agent-playbook-en/",
+   desc:"同上英文版。"},
+  {id:"teaching", owner:"Hub", group:"C", grade:"A", size:"231 KB",
+   title:"本体论与知识图谱互动教学平台", img:null,
+   url:"https://chq-ai-hub.github.io/chq-ontology-teaching-platform/",
+   desc:"42 页课件 + D3/ECharts 图谱建模，含教师视图与学生浏览。"},
+  {id:"deploy", owner:"个人号", group:"C", grade:"B", size:"28 KB",
+   title:"部署选型与云成本对照指南", img:"assets/shots/deploy-guide.png",
+   url:"https://chenhongqiang2025.github.io/chq-cloud-deploy-guide/",
+   desc:"轻量 AI 原型的部署模式与云成本对照参考。"},
+  {id:"camp", owner:"个人号", group:"C", grade:"B", size:"16.1 MB",
+   title:"AI 夏令营互动课件", img:null,
+   url:"https://chenhongqiang2025.github.io/ai-camp/",
+   desc:"夏令营互动课件，教学专用。"},
+  {id:"timeline", owner:"个人号", group:"C", grade:"B", size:"25 KB",
+   title:"客户接触时间轴（脱敏公开版）", img:null,
+   url:"https://chenhongqiang2025.github.io/chq-timeline-review/",
+   desc:"可复用的客户接触时间轴公开示例。"},
+
+  {id:"genaihub", owner:"个人号", group:"D", grade:"A", size:"48 KB",
+   title:"个人主页 + AI 知识库", img:null,
+   url:"https://chenhongqiang2025.github.io/chenhongqianggenaihub/",
+   desc:"解决方案架构师个人主页与 AI 知识库。"},
+  {id:"pensieve", owner:"个人号", group:"D", grade:"C", size:"95 KB",
+   title:"Pensieve 个人档案", img:null,
+   url:"https://chenhongqiang2025.github.io/pensieve/",
+   desc:"提示词、对话与日志的个人存档。"},
+  {id:"rbeauty", owner:"个人号", group:"D", grade:"C", size:"53 KB",
+   title:"3RBeauty 品牌概念站", img:"assets/shots/3rbeauty.png",
+   url:"https://chenhongqiang2025.github.io/3rbeauty/",
+   desc:"健康 · 美 · 理念 · 品牌美学之家概念站。"},
+  {id:"daming", owner:"个人号", group:"D", grade:"C", size:"19 KB",
+   title:"大明中枢·官制可视化", img:null,
+   url:"https://chenhongqiang2025.github.io/daming-zhongshu/",
+   desc:"明代官制可视化文创。"},
+  {id:"portal", owner:"Hub", group:"D", grade:"E", size:"406 KB",
+   title:"CHQ Portal 站点墙统一入口", img:"assets/shots/portal.png",
+   url:"https://chq-ai-hub.github.io/chq-portal/",
+   desc:"站点导航壳，聚合其余站点卡片；非展示型站。"}
+];
+
+const GROUPS = {A:"企业方案 / 行业 PoC", B:"AI 平台 / 工具 / 创意", C:"方法论 / 教学 / 手册", D:"个人品牌 / 内容 / 文创"};
+const rec = SITES.filter(s=>s.rec).sort((a,b)=>a.rec-b.rec);
+
+function cardHTML(s){
+  const thumb = s.img
+    ? `<div class="thumb"><img src="${s.img}" alt="${s.title}" loading="lazy"></div>`
+    : `<div class="thumb"><div class="ph">CHQ · ${s.group}</div></div>`;
+  return `<a class="card" href="${s.url}" target="_blank" rel="noopener">
+    ${thumb}
+    <div class="body">
+      <div class="row"><span class="badge b-${s.grade}">${s.grade}</span><span class="owner">${s.owner}</span><span class="size">${s.size}</span></div>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+      <span class="open">访问线上站 ↗</span>
+    </div>
+  </a>`;
+}
+
+function renderRec(){
+  document.getElementById("recGrid").innerHTML = rec.map(s=>`
+    <a class="rec" href="${s.url}" target="_blank" rel="noopener">
+      <div class="thumb"><img src="${s.img}" alt="${s.title}" loading="lazy"></div>
+      <div class="body">
+        <div class="tags"><span class="badge b-${s.grade}">首推 ${s.grade}</span><span class="owner">${s.owner}</span></div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+        <span class="cta">访问线上站 ↗</span>
+      </div>
+    </a>`).join("");
+}
+
+const chips = [["all","全部"],["A","A 企业方案"],["B","B 平台工具"],["C","C 教学手册"],["D","D 品牌内容"]];
+let active = "all";
+function renderChips(){
+  document.getElementById("chips").innerHTML = chips.map(([k,l])=>
+    `<button class="chip ${k===active?"active":""}" data-g="${k}">${l}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{active=c.dataset.g;renderChips();renderGrid();});
+}
+function renderGrid(){
+  const list = active==="all" ? SITES : SITES.filter(s=>s.group===active);
+  document.getElementById("grid").innerHTML = list.map(cardHTML).join("");
+}
+renderRec(); renderChips(); renderGrid();
+</script>
+</body>
+</html>
